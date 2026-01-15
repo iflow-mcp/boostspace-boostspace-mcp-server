@@ -7,7 +7,7 @@ from .version import SERVER_VERSION
 
 
 def main():
-    mcp = FastMCP(SERVER_NAME, version=SERVER_VERSION)
+    mcp = FastMCP(SERVER_NAME)
     client = BoostSpaceClient()
     registry = ToolRegistry(mcp, client)
     registry.register_all()

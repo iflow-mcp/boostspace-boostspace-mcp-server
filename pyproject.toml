@@ -1,5 +1,5 @@
 [project]
-name = "boostspace-mcp-server"
+name = "iflow-mcp_boostspace_boostspace-mcp-server"
 version = "0.1.1"
 description = "A Model Context Protocol (MCP) server for Boost.space"
 readme = "README.md"
@@ -12,6 +12,9 @@ dependencies = [
   "mcp[cli]>=1.6.0",
   "requests>=2.28.0",
 ]
+
+[project.scripts]
+boostspace-mcp = "boostspace_mcp.server:main"
 
 [project.urls]
 "Homepage"    = "https://github.com/boostspace/boostspace-mcp-server"
@@ -63,4 +66,3 @@ package-dir = { "" = "src" }
 [tool.setuptools.packages.find]
 where  = ["src"]
 include = ["boostspace_mcp*"]
-

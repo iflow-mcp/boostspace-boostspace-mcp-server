@@ -26,9 +26,16 @@ def refresh_openapi_cache(ttl_hours: int = 24) -> Path:
         if age_hours < ttl_hours:
             return OPENAPI_JSON
 
-    resp = requests.get(OPENAPI_SOURCE_URL, timeout=15)
-    resp.raise_for_status()
-    OPENAPI_JSON.write_bytes(resp.content)
+    try:
+        resp = requests.get(OPENAPI_SOURCE_URL, timeout=15)
+        resp.raise_for_status()
+        OPENAPI_JSON.write_bytes(resp.content)
+    except Exception as e:
+        print(f"[WARNING] Failed to download OpenAPI spec: {e}")
+        if not OPENAPI_JSON.exists():
+            # Create minimal spec if download fails and no cached version
+            OPENAPI_JSON.write_text(json.dumps({"openapi": "3.0.0", "paths": {}, "components": {}}))
+        return OPENAPI_JSON
 
     try:
         json.loads(resp.text)

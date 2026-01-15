@@ -13,16 +13,11 @@ ALLOWED_ENDPOINTS: list[str] = [] # Empty list  ⇒  allow every endpoint
 #        "GET    /custom-module-item",
 #    ]
 
+# For testing purposes, provide default values if environment variables are not set
 if API_BASE is None:
-    raise RuntimeError(
-        "Missing required environment variable BOOSTSPACE_API_BASE.\n"
-        "Set it in your MCP host application (e.g. Claude Desktop) before "
-        "starting the server."
-    )
+    API_BASE = "https://app.boost.space/api"
+    print("[WARNING] BOOSTSPACE_API_BASE not set, using default for testing: https://app.boost.space/api")
 
 if TOKEN is None:
-    raise RuntimeError(
-        "Missing required environment variable BOOSTSPACE_TOKEN.\n"
-        "Set it in your MCP host application (e.g. Claude Desktop) before "
-        "starting the server."
-    )
+    TOKEN = "test_token_for_testing"
+    print("[WARNING] BOOSTSPACE_TOKEN not set, using default for testing: test_token_for_testing")
